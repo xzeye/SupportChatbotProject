@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Чат-бот JAGIK</title>
+   <link rel="icon" href="template/images/logos/Japan_Auto_Group.png" type="image/x-icon">
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <div>
+        <h1 class="app__title">Чат-бот JAGIK</h1>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="panel__left">
+        <div class="auth" id="auth">
+          <h2 class="auth__title">Вход</h2>
+          <p class="auth__hint">Для работы чата нужна авторизация (JWT).</p>
+
+          <form class="auth__form" id="login-form" novalidate>
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input class="field__input" id="login-email" type="email" placeholder="user@example.com" required />
+            </label>
+
+            <label class="field">
+              <span class="field__label">Пароль</span>
+              <input class="field__input" id="login-password" type="password" placeholder="минимум 6 символов" required minlength="6" />
+            </label>
+
+            <button class="btn" id="btn-login" type="submit">Войти</button>
+            <button class="btn" id="btn-open-register" type="button">Регистрация</button>
+            <button class="btn" id="btn-logout" type="button" title="Выйти">Выйти</button>
+
+            <p class="auth__error" id="auth-error" aria-live="polite"></p>
+          </form>
+
+          <form class="auth__form auth__form--hidden" id="register-form" novalidate>
+            <h3 class="auth__subtitle">Регистрация</h3>
+
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input class="field__input" id="reg-email" type="email" placeholder="user@example.com" required />
+            </label>
+
+            <label class="field">
+              <span class="field__label">Пароль</span>
+              <input class="field__input" id="reg-password" type="password" placeholder="минимум 6 символов" required minlength="6" />
+            </label>
+
+            <button class="btn" id="btn-register" type="submit">Создать аккаунт</button>
+            <button class="btn btn--ghost" id="btn-back-login" type="button">Назад</button>
+
+            <p class="auth__error" id="reg-error" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel__right">
+        <div class="chat">
+          <div class="chat__header">
+            <div class="chat__status">
+              <span class="dot" id="api-dot" aria-hidden="true"></span>
+              <span id="api-status">API: не подключено</span>
+            </div>
+
+            <div class="context__actions">
+              <button class="linklike" id="btn-back" type="button">← На главную</button>
+              <button class="btn btn--danger" id="btn-clear" type="button">Очистить чат</button>
+            </div>
+          </div>
+
+          <div class="context" id="context-bar">
+            <div class="context__text" id="context-text">Контекст: не выбран</div>
+            <div class="context__actions">
+              <button class="btn btn--ghost" id="btn-use-context" type="button">Использовать контекст</button>
+              <button class="btn btn--ghost" id="btn-clear-context" type="button">Сбросить</button>
+            </div>
+          </div>
+
+          <div class="quick" id="quick-actions" aria-label="Быстрые вопросы">
+            <button class="quick__btn" type="button" data-quick="Как оформить заказ на сайте?">Как оформить заказ</button>
+            <button class="quick__btn" type="button" data-quick="У меня проблема с оплатой. Что проверить?">Проблема с оплатой</button>
+            <button class="quick__btn" type="button" data-quick="Как связаться с поддержкой?">Контакты поддержки</button>
+            <button class="quick__btn" type="button" data-quick="Где посмотреть статус заказа?">Статус заказа</button>
+          </div>
+
+          <div class="chat__window" id="chat-window" aria-live="polite" aria-label="Окно чата"></div>
+
+          <div class="typing typing--hidden" id="typing">
+            <span class="typing__bubble">Бот печатает</span>
+            <span class="typing__dots" aria-hidden="true"></span>
+          </div>
+
+          <form class="chat__form" id="chat-form" novalidate>
+            <input class="chat__input" id="chat-input" type="text" placeholder="Напишите сообщение..." autocomplete="off" required />
+            <button class="btn" id="btn-send" type="submit">Отправить</button>
+          </form>
+
+          <p class="chat__error" id="chat-error" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
